@@ -2,7 +2,6 @@
     use App\Helpers\MenuHelper;
     $menuGroups = MenuHelper::getMenuGroups();
 
-    // Get current path
     $currentPath = request()->path();
 @endphp
 
@@ -56,13 +55,16 @@
     @mouseenter="if (!$store.sidebar.isExpanded) $store.sidebar.setHovered(true)"
     @mouseleave="$store.sidebar.setHovered(false)">
     <!-- Logo Section -->
-    <div class="pt-8 pb-7 flex items-center gap-2" :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen) ? 'justify-center' : 'justify-between'">
-        <a href="/">
-            <div class="hidden [.sidebar-expanded_&]:block">
-                <img class="dark:hidden" src="/images/logo/logo.svg" alt="Logo" width="150" height="40" />
-                <img class="hidden dark:block" src="/images/logo/logo-dark.svg" alt="Logo" width="150" height="40" />
+    <div class="flex items-center justify-center pt-6 pb-5">
+        <a href="/" class="flex items-center justify-center">
+            <div class="hidden items-center gap-3 [.sidebar-expanded_&]:flex">
+                <img class="size-12 rounded-lg object-contain" src="/images/logo/toosmile.jpg" alt="" width="48" height="48" />
+                <span class="flex flex-col">
+                    <span class="text-base font-semibold leading-tight text-gray-800 dark:text-white/90">TooSmile</span>
+                    <span class="mt-1 text-xs leading-tight text-gray-500 dark:text-gray-400">Dental Clinic</span>
+                </span>
             </div>
-            <img class="block [.sidebar-expanded_&]:hidden" src="/images/logo/logo-icon.svg" alt="Logo" width="32" height="32" />
+            <img class="block size-8 rounded-lg object-contain [.sidebar-expanded_&]:hidden" src="/images/logo/toosmile.jpg" alt="TooSmile Dental Clinic" width="32" height="32" />
         </a>
     </div>
 
@@ -72,7 +74,6 @@
             <div class="flex flex-col gap-4">
                 @foreach ($menuGroups as $groupIndex => $menuGroup)
                     <div>
-                        <!-- Menu Group Title -->
                         <h2 class="mb-4 text-xs uppercase flex leading-[20px] text-gray-400"
                             :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen) ?
                             'lg:justify-center' : 'justify-start'">
@@ -87,12 +88,10 @@
                             </template>
                         </h2>
 
-                        <!-- Menu Items -->
                         <ul class="flex flex-col gap-1">
                             @foreach ($menuGroup['items'] as $itemIndex => $item)
                                 <li>
                                     @if (isset($item['subItems']))
-                                        <!-- Dropdown Menu Item -->
                                         <button @click="toggleSubmenu({{ $groupIndex }}, {{ $itemIndex }})"
                                             class="menu-item group w-full"
                                             :class="[
@@ -103,14 +102,12 @@
                                                 'xl:justify-center' :
                                                 'xl:justify-start'
                                             ]">
-                                            <!-- Left Icon -->
                                             <span :class="isSubmenuOpen({{ $groupIndex }}, {{ $itemIndex }}) ?
                                                 'menu-item-icon-active' :
                                                 'menu-item-icon-inactive'">
                                                 {!! MenuHelper::getIconSvg($item['icon']) !!}
                                             </span>
 
-                                            <!-- Item Text -->
                                             <span
                                                 x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
                                                 class="menu-item-text flex items-center gap-2">
@@ -125,7 +122,6 @@
                                                 @endif
                                             </span>
 
-                                            <!-- Dropdown Chevron -->
                                             <svg x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
                                                 class="ltr:ml-auto rtl:mr-auto w-5 h-5 transition-transform duration-200"
                                                 :class="{
@@ -141,7 +137,6 @@
                                             </svg>
                                         </button>
 
-                                        <!-- Submenu -->
                                         <div x-show="isSubmenuOpen({{ $groupIndex }}, {{ $itemIndex }}) && ($store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen)"
                                             x-collapse>
                                             <ul class="mt-2 space-y-1 ltr:ml-9 rtl:mr-9">
@@ -176,7 +171,6 @@
                                             </ul>
                                         </div>
                                     @else
-                                        <!-- Simple Menu Item -->
                                         <a href="{{ $item['path'] }}" class="menu-item group"
                                             :class="[
                                                 isActive('{{ $item['path'] }}') ? 'menu-item-active' :
@@ -185,14 +179,12 @@
                                                 'xl:justify-center' :
                                                 'xl:justify-start'
                                             ]">
-                                            <!-- Left Icon -->
                                             <span :class="isActive('{{ $item['path'] }}') ?
                                                 'menu-item-icon-active' :
                                                 'menu-item-icon-inactive'">
                                                 {!! MenuHelper::getIconSvg($item['icon']) !!}
                                             </span>
 
-                                            <!-- Item Text -->
                                             <span
                                                 x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
                                                 class="menu-item-text flex items-center gap-2">
@@ -214,6 +206,5 @@
             </div>
         </nav>
 
-       
     </div>
 </aside>

@@ -1,5 +1,14 @@
+@php
+    $authSettings = \App\Models\AuthPageSetting::current();
+    $currentUser = auth()->user();
+    $displayName = $currentUser?->name ?? __('Guest');
+    $displayEmail = $currentUser?->email ?? __('Not signed in');
+    $userInitial = mb_strtoupper(mb_substr($displayName, 0, 1));
+@endphp
+
 <div class="relative" x-data="{
     isOpen: false,
+    logoutOpen: false,
     subDropdownOpen: false,
     currentLocale: '{{ app()->getLocale() }}' || localStorage.getItem('locale') || (localStorage.getItem('dir') === 'rtl' ? 'ar' : 'en'),
     languages: [
@@ -62,11 +71,11 @@
         type="button"
         @click="toggleDropdown()"
     >
-        <span class="mr-3 overflow-hidden rounded-full h-11 w-11 rtl:mr-0 rtl:ml-3">
-            <img src="/images/user/owner.png" alt="User" />
+        <span class="me-3 flex size-11 items-center justify-center overflow-hidden rounded-full bg-brand-500 text-sm font-semibold text-white" aria-hidden="true">
+            {{ $userInitial }}
         </span>
 
-        <span class="block mr-1 font-medium text-theme-sm rtl:mr-0 rtl:ml-1">Musharof</span>
+        <span class="me-1 block max-w-32 truncate font-medium text-theme-sm">{{ $displayName }}</span>
 
         <!-- Chevron Down Icon -->
         <svg
@@ -102,8 +111,8 @@
     >
         <!-- User Info -->
         <div>
-            <span class="block font-medium text-gray-700 text-theme-sm dark:text-gray-400">Musharof Chowdhury</span>
-            <span class="mt-0.5 block text-theme-xs text-gray-500 dark:text-gray-400">randomuser@pimjo.com</span>
+            <span class="block truncate font-medium text-gray-700 text-theme-sm dark:text-gray-400">{{ $displayName }}</span>
+            <span class="mt-0.5 block truncate text-theme-xs text-gray-500 dark:text-gray-400">{{ $displayEmail }}</span>
         </div>
 
         <!-- Menu Items -->
@@ -121,7 +130,7 @@
                     Edit profile
                 </a>
             </li>
-            <li>
+            <!-- <li>
                 <a
                     href="/profile"
                     class="flex items-center gap-3 px-3 py-2 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
@@ -146,10 +155,10 @@
                     </span>
                     Support
                 </a>
-            </li>
+            </li> -->
 
             <!-- Language / RTL Submenu Item -->
-            <li class="relative" @click.outside="subDropdownOpen = false">
+            <!-- <li class="relative" @click.outside="subDropdownOpen = false">
                 <button
                     type="button"
                     @click.stop="subDropdownOpen = !subDropdownOpen"
@@ -177,7 +186,6 @@
                     </span>
                 </button>
 
-                <!-- Submenu Flyout -->
                 <div x-show="subDropdownOpen"
                     x-transition:enter="transition ease-out duration-100"
                     x-transition:enter-start="transform opacity-0 scale-95"
@@ -218,21 +226,41 @@
                         </template>
                     </ul>
                 </div>
-            </li>
+            </li> -->
         </ul>
 
         <!-- Sign Out -->
-        <a
-            href="/signin"
-            class="flex items-center w-full gap-3 px-3 py-2 mt-3 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
-            @click="closeDropdown()"
-        >
-            <span class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                </svg>
-            </span>
-            Sign out
-        </a>
+        @if ($currentUser)
+            <form id="logout-form" method="POST" action="{{ route('logout') }}" class="hidden">@csrf</form>
+            <div class="mt-3">
+                <button
+                    type="button"
+                    class="flex w-full items-center gap-3 rounded-lg px-3 py-2 font-medium text-gray-700 group text-theme-sm hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
+                    @click="closeDropdown(); logoutOpen = true"
+                >
+                    <span class="text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                    </span>
+                    {{ __('Sign out') }}
+                </button>
+            </div>
+        @else
+            <a href="{{ route('login') }}" class="mt-3 flex w-full items-center gap-3 rounded-lg px-3 py-2 font-medium text-gray-700 group text-theme-sm hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300" @click="closeDropdown()">
+                <span class="text-gray-500"><svg class="size-5 stroke-current" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4m4 4H3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                {{ __('Sign in') }}
+            </a>
+        @endif
+    </div>
+    <div x-show="logoutOpen" x-cloak x-transition.opacity class="fixed inset-0 z-999999 flex items-center justify-center bg-gray-900/50 p-4" @keydown.escape.window="logoutOpen = false" @click.self="logoutOpen = false" role="presentation">
+        <section role="dialog" aria-modal="true" aria-labelledby="logout-confirm-title" class="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-xl dark:border-gray-800 dark:bg-gray-900">
+            <h2 id="logout-confirm-title" class="text-lg font-semibold text-gray-800 dark:text-white/90">{{ $authSettings->logout_title }}</h2>
+            <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">{{ $authSettings->logout_message }}</p>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" @click="logoutOpen = false" class="h-10 rounded-xl border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/5">{{ __('Cancel') }}</button>
+                <button type="button" @click="document.getElementById('logout-form').submit()" class="h-10 rounded-xl bg-error-500 px-4 text-sm font-medium text-white hover:bg-error-600">{{ __('Sign out') }}</button>
+            </div>
+        </section>
     </div>
 </div>

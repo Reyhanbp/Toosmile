@@ -1,133 +1,147 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Toosmile Dental - Klinik Gigi Modern & Terpercaya</title>
+@extends('pages.frontend.layout')
+@section('title', $homeSettings->hero_title.' | Toosmile Dental')
+@section('content')
+<x-frontend.page-hero
+    :eyebrow="$homeSettings->hero_eyebrow"
+    :title="$homeSettings->hero_title"
+    :description="$homeSettings->hero_description"
+    :background-image="$homeSettings->hero_image_path"
+/>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            light: '#F2F7FF',
-                            blue: '#0B409C',
-                            dark: '#10316B',
-                            yellow: '#FDBE34',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-brand-light text-brand-dark font-sans antialiased">
-
-    <!-- NAVBAR HEADER -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-blue-100">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="{{ route('front.index') }}" class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-brand-blue text-brand-yellow rounded-xl flex items-center justify-center shadow-lg text-xl font-bold">
-                    <i class="fa-solid fa-tooth"></i>
-                </div>
-                <span class="text-2xl font-extrabold tracking-tight text-brand-dark">
-                    Too<span class="text-brand-blue">smile</span><span class="text-brand-yellow">.</span>
-                </span>
+<section class="border-b border-blue-100 bg-white py-8">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 text-center sm:px-6 md:grid-cols-4">
+        @foreach ([['front.layanan', 'fa-tooth', 'Layanan'], ['front.dokter', 'fa-user-doctor', 'Dokter'], ['front.promosi', 'fa-tags', 'Promosi'], ['front.booking', 'fa-calendar-check', 'Booking Online']] as [$routeName, $icon, $label])
+            <a href="{{ route($routeName) }}" class="group rounded-2xl border border-blue-100 bg-brand-light px-4 py-5 transition hover:border-brand-blue hover:bg-brand-blue">
+                <i class="fa-solid {{ $icon }} mb-2 text-2xl text-brand-blue group-hover:text-brand-yellow" aria-hidden="true"></i>
+                <span class="block text-sm font-bold text-brand-dark group-hover:text-white">{{ __($label) }}</span>
             </a>
+        @endforeach
+    </div>
+</section>
 
-            <!-- Navigasi Menu Terpisah -->
-            <nav class="hidden lg:flex items-center gap-6 font-semibold text-slate-600 text-sm">
-                <a href="{{ route('front.index') }}" class="text-brand-blue font-bold">Beranda</a>
-                <a href="{{ route('front.layanan') }}" class="hover:text-brand-blue transition">Layanan</a>
-                <a href="{{ route('front.dokter') }}" class="hover:text-brand-blue transition">Dokter</a>
-                <a href="{{ route('front.artikel') }}" class="hover:text-brand-blue transition">Artikel</a>
-                <a href="{{ route('front.promosi') }}" class="hover:text-brand-blue transition">Promosi</a>
-                <a href="{{ route('front.ulasan') }}" class="hover:text-brand-blue transition">Ulasan</a>
-                <a href="{{ route('front.about') }}" class="hover:text-brand-blue transition">Tentang Kami</a>
-            </nav>
-
-            <div class="flex items-center gap-4">
-                <a href="{{ route('front.booking') }}" class="bg-brand-yellow hover:bg-amber-400 text-brand-dark font-extrabold px-5 py-2.5 rounded-xl shadow-md transition text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-calendar-check"></i> Booking Online
-                </a>
-            </div>
+@if ($services->isNotEmpty())
+<section class="bg-brand-light py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold text-brand-blue">{{ __('Layanan Unggulan') }}</p><h2 class="mt-1 text-2xl font-extrabold text-brand-dark sm:text-3xl">{{ $homeSettings->services_heading }}</h2></div>
+            <a href="{{ route('front.layanan') }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">{{ __('Lihat Semua Layanan') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="py-16 lg:py-24 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-brand-blue text-xs font-bold mb-6">
-                <i class="fa-solid fa-shield-halved text-brand-yellow"></i> Klinik Gigi Modern #1
-            </span>
-            <h1 class="text-4xl lg:text-6xl font-extrabold text-brand-dark leading-tight mb-6">
-                Senyum Percaya Diri Bersama <span class="text-brand-blue underline decoration-brand-yellow">Toosmile</span>
-            </h1>
-            <p class="text-slate-600 text-lg mb-8">
-                Layanan perawatan gigi lengkap dengan dokter spesialis profesional dan teknologi minim rasa sakit.
-            </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="{{ route('front.booking') }}" class="bg-brand-blue hover:bg-blue-900 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
-                    Booking Online Sekarang <i class="fa-solid fa-arrow-right text-brand-yellow"></i>
-                </a>
-                <a href="{{ route('front.layanan') }}" class="bg-white hover:bg-slate-100 text-brand-dark font-semibold px-6 py-3.5 rounded-xl border border-slate-200 transition">
-                    Pilih Layanan
-                </a>
-            </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach ($services as $service)
+                <article class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-light text-xl text-brand-blue"><i class="fa-solid {{ $service->icon_class }}" aria-hidden="true"></i></span>
+                    <h3 class="mt-4 text-lg font-extrabold text-brand-dark">{{ $service->name }}</h3>
+                    <p class="mt-2 line-clamp-3 min-h-12 text-sm leading-6 text-slate-600">{{ $service->description }}</p>
+                    @if ($service->price_label)<p class="mt-4 text-sm font-extrabold text-brand-blue">{{ $service->price_label }}</p>@endif
+                </article>
+            @endforeach
         </div>
+    </div>
+</section>
+@endif
 
-        <div class="relative">
-            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1000" alt="Toosmile Clinic" class="rounded-3xl shadow-2xl w-full h-[400px] object-cover">
+@if ($doctors->isNotEmpty())
+<section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold text-brand-blue">{{ __('Tim Medis') }}</p><h2 class="mt-1 text-2xl font-extrabold text-brand-dark sm:text-3xl">{{ $homeSettings->doctors_heading }}</h2></div>
+            <a href="{{ route('front.dokter') }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">{{ __('Lihat Semua Dokter') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
-    </section>
-
-    <!-- NAVIGATION GRID (QUICK MENU FITUR) -->
-    <section class="py-12 bg-white border-y border-blue-100">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-center text-2xl font-extrabold text-brand-dark mb-8">Jelajahi Layanan & Informasi Kami</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 text-center">
-                <a href="{{ route('front.layanan') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-teeth text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">Pilih Layanan</span>
-                </a>
-                <a href="{{ route('front.dokter') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-user-doctor text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">Lihat Dokter</span>
-                </a>
-                <a href="{{ route('front.artikel') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-newspaper text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">Baca Artikel</span>
-                </a>
-                <a href="{{ route('front.promosi') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-tags text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">Lihat Promosi</span>
-                </a>
-                <a href="{{ route('front.ulasan') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-star text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">Lihat Ulasan</span>
-                </a>
-                <a href="{{ route('front.about') }}" class="p-5 bg-brand-light hover:bg-brand-blue hover:text-white rounded-2xl transition group border border-blue-100">
-                    <i class="fa-solid fa-hospital text-2xl text-brand-blue group-hover:text-brand-yellow mb-2 block"></i>
-                    <span class="text-xs font-bold">About Us</span>
-                </a>
-                <a href="{{ route('front.booking') }}" class="p-5 bg-brand-yellow hover:bg-amber-400 text-brand-dark rounded-2xl transition font-bold border border-amber-300">
-                    <i class="fa-solid fa-calendar-plus text-2xl text-brand-dark mb-2 block"></i>
-                    <span class="text-xs font-extrabold">Booking Online</span>
-                </a>
-            </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ($doctors as $doctor)
+                <article class="overflow-hidden rounded-2xl border border-blue-100 bg-brand-light text-center shadow-sm">
+                    @if ($doctor->photo_path)<img src="{{ asset('storage/'.$doctor->photo_path) }}" alt="{{ __('Doctor photo for :name', ['name' => $doctor->name]) }}" class="h-56 w-full object-cover">@else<span class="flex h-56 items-center justify-center text-6xl text-brand-blue"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>@endif
+                    <div class="p-5"><h3 class="text-lg font-extrabold text-brand-dark">{{ $doctor->name }}</h3><p class="mt-1 text-sm text-slate-600">{{ $doctor->specialty }}</p><a href="{{ route('front.booking') }}" class="mt-4 inline-flex rounded-lg bg-brand-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-900">{{ __('Buat janji') }}</a></div>
+                </article>
+            @endforeach
         </div>
-    </section>
+    </div>
+</section>
+@endif
 
-    <!-- FOOTER -->
-    <footer class="bg-brand-dark text-slate-300 py-8 text-center text-xs">
-        <p>© 2026 Toosmile Dental Clinic. All rights reserved.</p>
-    </footer>
+@if ($promotions->isNotEmpty())
+<section class="bg-brand-dark py-16 text-white lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold text-brand-yellow">{{ __('Penawaran Spesial') }}</p><h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">{{ $homeSettings->promotion_heading }}</h2></div>
+            <a href="{{ route('front.promosi') }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-yellow hover:underline">{{ __('Lihat Semua Promosi') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach ($promotions as $promotion)
+                <article class="rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-brand-yellow text-xl text-brand-dark"><i class="fa-solid {{ $promotion->icon_class }}" aria-hidden="true"></i></span>
+                    <h3 class="mt-4 text-lg font-extrabold">{{ $promotion->title }}</h3>
+                    <p class="mt-2 text-sm leading-6 text-blue-100">{{ $promotion->description }}</p>
+                    @if ($promotion->offer_label)<p class="mt-4 inline-flex rounded-full bg-brand-yellow px-3 py-1 text-xs font-extrabold text-brand-dark">{{ $promotion->offer_label }}</p>@endif
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
-</body>
-</html>
+@if ($articles->isNotEmpty())
+<section class="bg-brand-light py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold text-brand-blue">{{ __('Pusat Informasi') }}</p><h2 class="mt-1 text-2xl font-extrabold text-brand-dark sm:text-3xl">{{ $homeSettings->articles_heading }}</h2></div>
+            <a href="{{ route('front.artikel') }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">{{ __('Baca Semua Artikel') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach ($articles as $article)
+                <article class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+                    @if ($article->cover_image_path)<img src="{{ asset('storage/'.$article->cover_image_path) }}" alt="{{ $article->title }}" class="h-48 w-full object-cover">@else<span class="flex h-48 items-center justify-center bg-white text-5xl text-brand-blue"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>@endif
+                    <div class="p-5">
+                        @if ($article->categories->isNotEmpty())<p class="text-xs font-bold text-brand-blue">{{ $article->categories->pluck('name')->join(' · ') }}</p>@endif
+                        <h3 class="mt-2 text-lg font-extrabold text-brand-dark">{{ $article->title }}</h3>
+                        <p class="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{{ $article->summary }}</p>
+                        <a href="{{ route('front.artikel.show', $article->slug) }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">{{ __('Baca Selengkapnya') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+@if ($reviews->isNotEmpty())
+<section class="bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold text-brand-blue">{{ __('Testimoni Pasien') }}</p><h2 class="mt-1 text-2xl font-extrabold text-brand-dark sm:text-3xl">{{ $homeSettings->reviews_heading }}</h2></div>
+            <a href="{{ route('front.ulasan') }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">{{ __('Lihat Semua Ulasan') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+            @foreach ($reviews as $review)
+                <article class="rounded-2xl border border-blue-100 bg-brand-light p-6">
+                    <div class="mb-3 flex gap-1 text-sm text-brand-yellow" aria-label="{{ __(':rating out of 5 stars', ['rating' => $review->rating]) }}">@for ($star = 1; $star <= 5; $star++)<i class="fa-solid fa-star {{ $star > $review->rating ? 'opacity-30' : '' }}" aria-hidden="true"></i>@endfor</div>
+                    <p class="text-sm leading-6 text-slate-600">“{{ $review->content }}”</p>
+                    <p class="mt-4 font-extrabold text-brand-dark">{{ $review->reviewer_name }}</p>
+                    @if ($review->reviewer_label)<p class="mt-1 text-xs text-slate-500">{{ $review->reviewer_label }}</p>@endif
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+<section class="bg-brand-light py-16 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 md:grid-cols-2 md:items-center">
+        <div><p class="text-sm font-bold text-brand-blue">{{ __('Tentang Toosmile') }}</p><h2 class="mt-2 text-2xl font-extrabold text-brand-dark sm:text-3xl">{{ $homeSettings->about_heading }}</h2><p class="mt-4 leading-7 text-slate-600">{{ $aboutSettings->intro_description }}</p><a href="{{ route('front.about') }}" class="mt-5 inline-flex items-center gap-2 font-bold text-brand-blue hover:underline">{{ __('Selengkapnya Tentang Kami') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-extrabold text-brand-dark">{{ $aboutSettings->company_name }}</h3>
+            @if ($aboutSettings->address)<p class="mt-3 flex gap-3 text-sm leading-6 text-slate-600"><i class="fa-solid fa-location-dot mt-1 text-brand-blue" aria-hidden="true"></i>{{ $aboutSettings->address }}</p>@endif
+            @if ($aboutSettings->business_hours)<p class="mt-3 flex gap-3 text-sm text-slate-600"><i class="fa-regular fa-clock text-brand-blue" aria-hidden="true"></i>{{ $aboutSettings->business_hours }}</p>@endif
+            @if ($aboutSettings->phone)<p class="mt-3 flex gap-3 text-sm text-slate-600"><i class="fa-solid fa-phone text-brand-blue" aria-hidden="true"></i>{{ $aboutSettings->phone }}</p>@endif
+        </div>
+    </div>
+</section>
+
+<section class="bg-brand-blue py-16 text-center text-white lg:py-20">
+    <div class="mx-auto max-w-3xl px-5 sm:px-6">
+        <h2 class="text-2xl font-extrabold sm:text-3xl">{{ $homeSettings->cta_heading }}</h2>
+        <p class="mt-3 leading-7 text-blue-100">{{ $homeSettings->cta_description }}</p>
+        <a href="{{ route('front.booking') }}" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand-yellow px-7 py-3.5 font-extrabold text-brand-dark transition hover:bg-amber-400"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>{{ __('Booking Online') }}</a>
+    </div>
+</section>
+@endsection

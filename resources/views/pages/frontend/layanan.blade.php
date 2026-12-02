@@ -1,15 +1,44 @@
 @extends('pages.frontend.layout')
 @section('title', 'Layanan Perawatan Gigi | Toosmile Dental')
 @section('content')
-<section class="mx-auto max-w-7xl px-6 py-16 lg:py-24">
-    <p class="font-bold uppercase tracking-wider text-brand-blue">Layanan Kami</p>
-    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold lg:text-5xl">Perawatan lengkap untuk setiap senyum</h1>
-    <p class="mt-5 max-w-2xl leading-7 text-slate-600">Pilih perawatan yang sesuai dengan kebutuhanmu. Tim kami akan membantu menjelaskan pilihan dan langkah perawatan sebelum tindakan dimulai.</p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        @foreach ([['Pemeriksaan & Konsultasi','Pemeriksaan menyeluruh dan rencana perawatan yang disesuaikan.','fa-stethoscope','Mulai Rp 100.000'],['Scaling Gigi','Membersihkan karang gigi agar gusi dan napas tetap sehat.','fa-sparkles','Mulai Rp 199.000'],['Tambal Gigi','Perawatan gigi berlubang dengan bahan tambal berkualitas.','fa-tooth','Mulai Rp 250.000'],['Bleaching','Mencerahkan warna gigi dengan prosedur yang diawasi dokter.','fa-wand-magic-sparkles','Mulai Rp 1.499.000'],['Perawatan Behel','Pilihan perawatan ortodonti untuk membantu merapikan susunan gigi.','fa-teeth','Mulai Rp 3.500.000'],['Cabut Gigi','Pencabutan gigi dengan pemeriksaan dan penanganan yang cermat.','fa-teeth-open','Konsultasi dahulu']] as [$name, $description, $icon, $price])
-        <article class="rounded-2xl border border-blue-100 bg-white p-7 shadow-sm"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-xl text-brand-blue"><i class="fa-solid {{ $icon }}"></i></div><h2 class="mt-5 text-xl font-bold">{{ $name }}</h2><p class="mt-2 min-h-14 text-sm leading-6 text-slate-600">{{ $description }}</p><p class="mt-4 font-extrabold text-brand-blue">{{ $price }}</p></article>
-        @endforeach
+<x-frontend.page-hero
+    :eyebrow="$pageSettings->hero_eyebrow"
+    :title="$pageSettings->hero_title"
+    :description="$pageSettings->hero_description"
+    :background="$pageSettings->hero_background"
+    :background-image="$pageSettings->hero_image_path"
+/>
+
+@php
+    $sectionTheme = match ($pageSettings->section_background) {
+        'light-yellow' => ['bg-brand-yellow/10', 'text-brand-dark', 'text-brand-blue', 'text-slate-500'],
+        'navy' => ['bg-brand-blue', 'text-white', 'text-brand-yellow', 'text-blue-100'],
+        'white' => ['bg-white', 'text-brand-dark', 'text-brand-blue', 'text-slate-500'],
+        default => ['bg-brand-light', 'text-brand-dark', 'text-brand-blue', 'text-slate-500'],
+    };
+@endphp
+<section class="{{ $sectionTheme[0] }} py-14 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6">
+        <div class="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div><p class="text-sm font-bold {{ $sectionTheme[2] }}">{{ __($pageSettings->section_eyebrow) }}</p><h2 class="mt-1 text-2xl font-extrabold {{ $sectionTheme[1] }} sm:text-3xl">{{ __($pageSettings->section_title) }}</h2></div>
+            @if ($pageSettings->section_description)<p class="max-w-md text-sm leading-6 {{ $sectionTheme[3] }}">{{ __($pageSettings->section_description) }}</p>@endif
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @forelse ($services as $service)
+                <article class="group rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7">
+                    <div class="flex size-12 items-center justify-center rounded-2xl bg-blue-50 text-xl text-brand-blue transition group-hover:bg-brand-blue group-hover:text-brand-yellow"><i class="fa-solid {{ $service->icon_class }}" aria-hidden="true"></i></div>
+                    <h3 class="mt-5 text-xl font-extrabold text-brand-dark">{{ __($service->name) }}</h3>
+                    <p class="mt-2 min-h-12 text-sm leading-6 text-slate-600">{{ __($service->description) }}</p>
+                    @if ($service->price_label)<div class="mt-5 flex items-center justify-between border-t border-blue-50 pt-4"><span class="text-sm font-extrabold text-brand-blue">{{ __($service->price_label) }}</span><i class="fa-solid fa-arrow-right text-sm text-brand-yellow" aria-hidden="true"></i></div>@endif
+                </article>
+            @empty
+                <p class="col-span-full rounded-2xl bg-white p-8 text-center text-sm text-slate-500">{{ __('No services are available yet.') }}</p>
+            @endforelse
+        </div>
+        <div class="mt-10 rounded-2xl bg-brand-blue p-6 text-white sm:flex sm:items-center sm:justify-between sm:p-8">
+            <div><h2 class="text-xl font-extrabold">{{ __('Masih bingung memilih perawatan?') }}</h2><p class="mt-1 text-sm text-blue-100">{{ __('Konsultasikan kebutuhanmu bersama tim kami.') }}</p></div>
+            <a href="{{ route('front.booking') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-yellow px-5 py-3 text-sm font-extrabold text-brand-dark transition hover:bg-amber-400 sm:mt-0">{{ __('Konsultasi & Buat Janji') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
     </div>
-    <a href="{{ route('front.booking') }}" class="mt-10 inline-flex rounded-xl bg-brand-blue px-6 py-3 font-bold text-white hover:bg-blue-900">Konsultasi & Buat Janji</a>
 </section>
 @endsection

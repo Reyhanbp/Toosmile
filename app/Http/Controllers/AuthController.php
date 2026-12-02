@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\AuthPageSetting;
 use Illuminate\View\View;
 
 class AuthController extends Controller
 {
     public function create(): View
     {
-        return view('pages.auth.signin', ['title' => 'Login']);
+        return view('pages.auth.signin', ['title' => 'Login', 'settings' => AuthPageSetting::current()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -36,6 +37,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('front.index');
+        $destination = AuthPageSetting::current()->logout_redirect;
+
+        return redirect()->route($destination === 'login' ? 'login' : 'front.index');
     }
 }

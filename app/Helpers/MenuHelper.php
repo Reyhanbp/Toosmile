@@ -13,44 +13,72 @@ class MenuHelper
                 'path' => '/dashboard',
             ],
             [
-                'icon' => 'layanan',
-                'name' => 'Layanan',
-                'path' => '/layanan',
+                'icon' => 'pages',
+                'name' => 'Homepage',
+                'path' => '/setting-homepage',
             ],
             [
-                'icon' => 'dokter',
+                'icon' => 'user-profile',
                 'name' => 'Dokter',
-                'path' => '/dokter',
+                'subItems' => [
+                    ['name' => 'Data Dokter', 'path' => '/data-dokter', 'pro' => false],
+                    ['name' => 'Setting dokter', 'path' => '/setting-dokter', 'pro' => false],
+                ],
+
             ],
             [
-                'icon' => 'artikel',
-                'name' => 'artikel',
-                'path' => '/artikel',
+                'icon' => 'ui-elements',
+                'name' => 'Layanan',
+                'subItems' => [
+                    ['name' => 'Data layanan', 'path' => '/data-layanan', 'pro' => false],
+                    ['name' => 'Setting layanan', 'path' => '/setting-layanan', 'pro' => false],
+                ],
             ],
             [
-                'icon' => 'category',
+                'icon' => 'pages',
+                'name' => 'Artikel',
+                'subItems' => [
+                    ['name' => 'Data artikel', 'path' => '/data-artikel', 'pro' => false],
+                    ['name' => 'Setting artikel', 'path' => '/setting-artikel', 'pro' => false],
+                ],
+            ],
+            [
+                'icon' => 'tables',
                 'name' => 'Category',
-                'path' => '/category',
+                'subItems' => [
+                    ['name' => 'Data Category', 'path' => '/data-category', 'pro' => false],
+                ],
             ],
             [
-                'icon' => 'promosi',
-                'name' => 'promosi',
-                'path' => '/promosi',
+                'icon' => 'ecommerce',
+                'name' => 'Promosi',
+                'subItems' => [
+                    ['name' => 'Data promosi', 'path' => '/data-promosi', 'pro' => false],
+                    ['name' => 'Setting promosi', 'path' => '/setting-promosi', 'pro' => false],
+                ],
             ],
             [
-                'icon' => 'ulasan',
-                'name' => 'ulasan',
-                'path' => '/ulasan',
+                'icon' => 'chat',
+                'name' => 'Ulasan',
+                'subItems' => [
+                    ['name' => 'Data ulasan', 'path' => '/data-ulasan', 'pro' => false],
+                    ['name' => 'Setting ulasan', 'path' => '/setting-ulasan', 'pro' => false],
+                ],
             ],
             [
-                'icon' => 'about',
-                'name' => 'about',
-                'path' => '/about',
+                'icon' => 'pages',
+                'name' => 'About',
+                'subItems' => [
+                    ['name' => 'Setting about', 'path' => '/setting-about', 'pro' => false],
+                ],
             ],
             [
-                'icon' => 'booking',
-                'name' => 'booking',
-                'path' => '/booking',
+                'icon' => 'calendar',
+                'name' => 'Booking',
+                'subItems' => [
+                    ['name' => 'Data booking', 'path' => '/data-booking', 'pro' => false],
+                    ['name' => 'Setting booking', 'path' => '/setting-booking', 'pro' => false],
+                ],
             ],
         ];
     }
@@ -59,27 +87,18 @@ class MenuHelper
     {
         return [
             [
-                'icon' => 'data-master',
+                'icon' => 'tables',
                 'name' => 'Data Master',
                 'subItems' => [
-                    ['name' => 'Data Admin', 'path' => '/data-admin', 'pro' => false],
-                    ['name' => 'Data Dokter', 'path' => '/data-dokter', 'pro' => false],
-                    ['name' => 'Data Pasien', 'path' => '/data-pasien', 'pro' => false],
+                    ['name' => 'Data Admin', 'path' => '/admin-users', 'pro' => false],
                 ],
 
             ],
             [
-                'icon' => 'setting-landingpage',
-                'name' => 'Setting Landing Page',
-                'path' => '/setting-landingpage'
-
-            ],
-            [
-                'icon' => 'setting',
+                'icon' => 'settings',
                 'name' => 'Setting',
                 'subItems' => [
-                    ['name' => 'login', 'path' => '/login', 'pro' => false],
-                    ['name' => 'logout', 'path' => '/logout', 'pro' => false],
+                    ['name' => 'Setting login & logout', 'path' => '/setting-auth', 'pro' => false],
                 ],
 
             ],
@@ -137,9 +156,10 @@ class MenuHelper
             'support-ticket' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 17.0518V12C20 7.58174 16.4183 4 12 4C7.58168 4 3.99994 7.58174 3.99994 12V17.0518M19.9998 14.041V19.75C19.9998 20.5784 19.3282 21.25 18.4998 21.25H13.9998M6.5 18.75H5.5C4.67157 18.75 4 18.0784 4 17.25V13.75C4 12.9216 4.67157 12.25 5.5 12.25H6.5C7.32843 12.25 8 12.9216 8 13.75V17.25C8 18.0784 7.32843 18.75 6.5 18.75ZM17.4999 18.75H18.4999C19.3284 18.75 19.9999 18.0784 19.9999 17.25V13.75C19.9999 12.9216 19.3284 12.25 18.4999 12.25H17.4999C16.6715 12.25 15.9999 12.9216 15.9999 13.75V17.25C15.9999 18.0784 16.6715 18.75 17.4999 18.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
 
             'email' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 8.187V17.25C3.5 17.6642 3.83579 18 4.25 18H19.75C20.1642 18 20.5 17.6642 20.5 17.25V8.18747L13.2873 13.2171C12.5141 13.7563 11.4866 13.7563 10.7134 13.2171L3.5 8.187ZM20.5 6.2286C20.5 6.23039 20.5 6.23218 20.5 6.23398V6.24336C20.4976 6.31753 20.4604 6.38643 20.3992 6.42905L12.4293 11.9867C12.1716 12.1664 11.8291 12.1664 11.5713 11.9867L3.60116 6.42885C3.538 6.38481 3.50035 6.31268 3.50032 6.23568C3.50028 6.10553 3.60577 6 3.73592 6H20.2644C20.3922 6 20.4963 6.10171 20.5 6.2286ZM22 6.25648V17.25C22 18.4926 20.9926 19.5 19.75 19.5H4.25C3.00736 19.5 2 18.4926 2 17.25V6.23398C2 6.22371 2.00021 6.2135 2.00061 6.20333C2.01781 5.25971 2.78812 4.5 3.73592 4.5H20.2644C21.2229 4.5 22 5.27697 22.0001 6.23549C22.0001 6.24249 22.0001 6.24949 22 6.25648Z" fill="currentColor"></path></svg>',
+
+            'settings' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m19.4 13.5 1.1.85-1.5 2.6-1.34-.44a7.77 7.77 0 0 1-1.5.87L15.9 18.8h-3l-.27-1.42a7.77 7.77 0 0 1-1.5-.87l-1.34.44-1.5-2.6 1.1-.85a7.23 7.23 0 0 1 0-1.74l-1.1-.85 1.5-2.6 1.34.44a7.77 7.77 0 0 1 1.5-.87L12.9 6.46h3l.27 1.42a7.77 7.77 0 0 1 1.5.87l1.34-.44 1.5 2.6-1.1.85a7.23 7.23 0 0 1 0 1.74Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.5 -0.65)"/></svg>',
         ];
 
         return $icons[$iconName] ?? '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/></svg>';
     }
 }
-
